@@ -23,3 +23,5 @@ The initial goal will treat all cameras as the same zone, such that motion on an
 # Future
 The eventual goal will be to support multiple zones and place each camera into specific separate zone.  Such that, for example, cameras A,B,C are in zone 1, and cameras D,E,F are in zone 2.  When motion is detected on any of A,B,C all captures from A,B,C are saved but D,E,F's captures are not saved.
 
+# Camera Notes
+In order to keep the full-res 2560x1440 stream at a reasonable bitrate I had to increase the digital noise reduction from 50% to 75%, this substantially (between of 3x to 20x) reduction in the stream bitrate.
