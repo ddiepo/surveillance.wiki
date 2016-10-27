@@ -1,5 +1,3 @@
-Welcome to the surveillance wiki!
-
 # High level requirements
 The purpose of this project(surveillance) is to implement a system for home surveillance using network attached cameras capable of running on a low-power system.  The system will detect motion and save only those video files (and the files immediately preceding).
 
