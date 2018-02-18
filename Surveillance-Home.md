@@ -10,7 +10,7 @@ Surveillance relies on ffmpeg and [motion](https://github.com/Motion-Project/mot
 # Putting it together
 ffmpeg has the option to record video streams and break the file into pieces.  This will be used to record the main stream to a tmpfs (in memory) partition.  At the same time, motion will run on the 2nd stream (I'm using the lowest resolution 320x240 mjpeg stream to keep cpu down) to detect movement and call out to surveillance when the motion starts and ends.  Motion is configured to execute upon start and end of motion detection.  It will call into surveillance which will identify the proper segments of the main stream to store.
 
-One problem we ran into is that motion doesn't seem to like rtsp mjpeg streams, so we will work around that by having ffmpeg capture the mjpeg stream and once per second write out a jpeg to the tmpfs filesystem.  Motion will be configured to read this jpeg as its source.
+One problem we ran into is that motion (3.2.12) doesn't seem to like rtsp mjpeg streams, so we will work around that by having ffmpeg capture the mjpeg stream and once per second write out a jpeg to the tmpfs filesystem.  Motion will be configured to read this jpeg as its source.
 
 # CPU Consumption
 Trial runs with a single camera showed the entire system running at less than 10% CPU usage on a raspberry pi 3.  In this scenario the camera streams were configured at 10fps with the main stream as 2560x1440 h.265 @ 10fps and the 2nd stream as 320x240 mjpeg @ 10fps.  This was measured by running top and monitoring the 2 ffmpeg and 1 motion processes.  It is assumed the process for flagging the file and moving from tmpfs to persistent storage will have minimal overhead.
