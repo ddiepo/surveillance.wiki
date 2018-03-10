@@ -2,10 +2,10 @@
 The purpose of this project(surveillance) is to implement a system for home surveillance using network attached cameras capable of running on a low-power system.  The system will detect motion and mark video segments with motion for long term storage, storing all video for a short period of time.
 
 # Target Platform
-My specific needs is to work with up to 6 Hikvision dual-stream 4MP (2560x1440 w/ H.265) running on a rapsberry pi  3 with a USB attached hard drive for storage.  After trying out ZoneMinder, which has a reasonably nice UI and lots of capabilities, I was put off by the fact that it only stores jpg files and not the actual video stream!  That means it must process every video stream in order to be able to store anything, as such a raspberry pi 3 would never be able to keep up with 6 4MP streams.
+My specific needs is to work with up to 6 Hikvision dual-stream 4MP (2560x1440 w/ H.265) running on a rapsberry pi 3 with a USB attached hard drive for storage.  After trying out ZoneMinder, which has a reasonably nice UI and lots of capabilities, I was put off by the fact that it only stores jpg files and not the actual video stream!  That means it must process every video stream in order to be able to store anything, as such a raspberry pi 3 would never be able to keep up with 6 4MP streams.
 
 # Dependencies
-Surveillance relies on ffmpeg and [motion](https://github.com/Motion-Project/motion), in addition to what is provided in this repository.
+Surveillance relies on ffmpeg and [motion](https://github.com/Motion-Project/motion), in addition to what is provided in this repository.  (apt-get install motion ffmpeg)
 
 # Putting it together
 ffmpeg has the option to record video streams and break the file into segments.  This will be used to record the main stream to the target storage partition.  At the same time, motion will run on the 2nd stream to detect movement and call out to surveillance when the motion starts and ends.  The 2nd stream is also used for live viewing (i.e. on my phone, laptop, etc.), so I picked 640x480 h.264 @ 6fps as a tradeoff for good enough for viewing and still not to hard for Motion to process.  Motion is configured to notify surveillance upon start and end of motion detection so that we can mark the video segments for short or long term storage.
