@@ -29,3 +29,7 @@ The initial implementation will treat each camera independently, because we'll s
 
 # Camera Notes
 In order to keep the full-res 2560x1440 stream at a reasonable bitrate I had to increase the camera's digital noise reduction from 50% to 85%, this substantially (~20x) reduced the stream's bitrate, allowing enough network capacity for all the streams through a 100mbps poe switch.  Without the camera defaults these full-res streams from 4 cameras added to over 100mbps at times which resulted in significant problems (ffmpeg would just hang, motion would stop working, etc.)
+
+# Linux Notes:
+Reference this page, if run as a normal user on a system you may need to adjust it to avoid systemd wiping out files(pipes) used to communicate between motion and surveillance.
+https://superuser.com/questions/1117764/why-are-the-contents-of-dev-shm-is-being-removed-automatically
